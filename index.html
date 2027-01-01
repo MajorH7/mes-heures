@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mes heures">
+<title>Mes heures de travail</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--muted:#9aa8bb;--line:#29364a;--accent:#70d6a5;--blue:#8eb8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111d30,#090f1b 65%);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f7fb;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:760px;margin:0 auto;padding:24px 0 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{color:var(--muted);font-size:13px}.title{font-size:27px;font-weight:750;margin:4px 0 20px}.card{background:rgba(21,31,48,.96);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0002}.card h2{font-size:16px;margin:0 0 13px}.dateRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dateRow input{flex:1;min-width:160px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,input,select{width:100%;background:#0d1726;border:1px solid #34445c;color:#fff;border-radius:11px;padding:12px;font:inherit;min-height:46px}.total{display:flex;align-items:end;justify-content:space-between;gap:10px}.big{font-size:34px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}.sub{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0e1929;border-radius:13px;padding:14px}.stat strong{display:block;font-size:23px;margin-top:5px;font-variant-numeric:tabular-nums}.positive{color:var(--accent)}.negative{color:#ffb86b}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:12px;padding:12px 15px;font:600 14px inherit;cursor:pointer;background:var(--accent);color:#082016}button.secondary{background:#25354b;color:#eaf1fa}button.danger{background:#4a2630;color:#ffd9df}.weeknav{display:flex;justify-content:space-between;align-items:center;gap:8px}.weeknav button{padding:9px 12px}.day{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px 0;border-top:1px solid var(--line);align-items:center}.day:first-of-type{border-top:0}.day small{display:block;color:var(--muted);margin-top:3px}.day button{padding:8px 10px}.empty{color:var(--muted);font-size:14px;padding:10px 0}.hint{font-size:12px;color:var(--muted);line-height:1.5}.pill{font-size:12px;color:var(--blue);background:#1b2b43;padding:6px 9px;border-radius:99px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+<div class="top"><div><div class="eyebrow">TON SUIVI PERSONNEL</div><div class="title">Mes heures de travail</div></div><span class="pill">Sauvegarde automatique</span></div>
+<section class="card">
+<h2>Enregistrer une journée</h2>
+<div class="dateRow"><div class="field" style="flex:1"><label for="workDate">Date</label><input id="workDate" type="date"></div></div>
+<div class="grid" style="margin-top:13px">
+<div class="field"><label for="start1">Début matin</label><input id="start1" type="time" value="08:00"></div>
+<div class="field"><label for="end1">Fin matin</label><input id="end1" type="time" value="12:00"></div>
+<div class="field"><label for="start2">Début après-midi</label><input id="start2" type="time" value="13:30"></div>
+<div class="field"><label for="end2">Fin après-midi</label><input id="end2" type="time" value="18:00"></div>
+</div>
+<div class="total" style="margin-top:17px"><div><div class="sub">TOTAL DE LA JOURNÉE</div><div class="big" id="dayTotal">8 h 30</div></div><div class="sub" id="breakTotal">Pause : 1 h 30</div></div>
+<div class="actions"><button id="saveBtn">Enregistrer la journée</button><button class="secondary" id="clearBtn">Vider les horaires</button></div>
+<p class="hint">Tu peux modifier les quatre horaires librement. Laisse les champs vides si tu n'as pas travaillé sur cette plage.</p>
+</section>
+<section class="card">
+<h2>Récapitulatif</h2>
+<div class="stats">
+<div class="stat"><span class="sub">Cette semaine</span><strong id="weekTotal">0 h</strong><span class="sub" id="weekExtra">Heures sup. : 0 h</span></div>
+<div class="stat"><span class="sub">Ce mois</span><strong id="monthTotal">0 h</strong><span class="sub" id="monthExtra">Heures sup. : 0 h</span></div>
+</div>
+<div class="field" style="margin-top:14px"><label for="weeklyTarget">Objectif hebdomadaire (heures)</label><input id="weeklyTarget" type="number" min="0" max="80" step="0.5" value="35"></div>
+<p class="hint">Les heures supplémentaires affichées correspondent au temps au-dessus de ton objectif hebdomadaire. C'est un suivi personnel, pas un calcul officiel de paie.</p>
+</section>
+<section class="card">
+<div class="weeknav"><button class="secondary" id="prevWeek">‹</button><div style="text-align:center"><strong id="weekLabel">Semaine</strong><div class="sub">Journées enregistrées</div></div><button class="secondary" id="nextWeek">›</button></div>
+<div id="entries"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const keys=['start1','end1','start2','end2'];let records=JSON.parse(localStorage.getItem('work-hours-v1')||'{}');let viewedWeek=new Date();viewedWeek.setHours(12,0,0,0);
+function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function parseDate(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
+function monday(d){let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function mins(t){if(!t)return null;let [h,m]=t.split(':').map(Number);return h*60+m}
+function duration(r){let total=0;for(let i=0;i<4;i+=2){let a=mins(r[keys[i]]),b=mins(r[keys[i+1]]);if(a!==null&&b!==null&&b>=a)total+=b-a}return total}
+function fmt(n){let h=Math.floor(n/60),m=n%60;return `${h} h${m?` ${String(m).padStart(2,'0')}`:''}`}
+function save(){localStorage.setItem('work-hours-v1',JSON.stringify(records))}
+function renderDay(){let r=Object.fromEntries(keys.map(k=>[k,$(k).value]));$('dayTotal').textContent=fmt(duration(r));let a=mins(r.end1),b=mins(r.start2);$('breakTotal').textContent=a!==null&&b!==null&&b>=a?'Pause : '+fmt(b-a):'Pause : —'}
+function loadDay(){let d=$('workDate').value,r=records[d]||{};keys.forEach(k=>$(k).value=r[k]||'');renderDay()}
+function sumBetween(a,b){return Object.entries(records).reduce((s,[date,r])=>{let d=parseDate(date);return d>=a&&d<b?s+duration(r):s},0)}
+function render(){
+ let selected=parseDate($('workDate').value),ws=monday(selected),we=new Date(ws);we.setDate(we.getDate()+7);
+ let target=Math.round((Number($('weeklyTarget').value)||0)*60);
+ let week=sumBetween(ws,we);$('weekTotal').textContent=fmt(week);$('weekExtra').textContent='Heures sup. : '+fmt(Math.max(0,week-target));
+ let ms=new Date(selected.getFullYear(),selected.getMonth(),1,12),me=new Date(selected.getFullYear(),selected.getMonth()+1,1,12),month=sumBetween(ms,me);
+ $('monthTotal').textContent=fmt(month);
+ let monthlyExtra=0;for(let d=new Date(ms);d<me;d.setDate(d.getDate()+7)){let a=monday(d),b=new Date(a);b.setDate(b.getDate()+7);let s=sumBetween(a,b);monthlyExtra+=Math.max(0,s-target)}
+ $('monthExtra').textContent='Heures sup. estimées : '+fmt(monthlyExtra);
+ let v=monday(viewedWeek),end=new Date(v);end.setDate(end.getDate()+7);
+ $('weekLabel').textContent=v.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' – '+new Date(end-86400000).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+ let html='';for(let i=0;i<7;i++){let d=new Date(v);d.setDate(v.getDate()+i);let k=iso(d),r=records[k],label=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});html+=`<div class="day"><div><strong>${label}</strong><small>${r?keys.map(x=>r[x]||'—').join(' · '):'Aucune heure enregistrée'}</small></div><div style="text-align:right"><strong>${r?fmt(duration(r)):'—'}</strong><br><button class="secondary" data-edit="${k}">Modifier</button></div></div>`}
+ $('entries').innerHTML=html||'<div class="empty">Aucune journée enregistrée.</div>';
+}
+keys.forEach(k=>$(k).addEventListener('input',renderDay));
+$('workDate').value=iso(new Date());loadDay();render();
+$('saveBtn').onclick=()=>{let d=$('workDate').value;if(!d)return;let r=Object.fromEntries(keys.map(k=>[k,$(k).value]));if(!keys.some(k=>r[k]))delete records[d];else records[d]=r;save();render();alert('Journée enregistrée !')};
+$('clearBtn').onclick=()=>{keys.forEach(k=>$(k).value='');renderDay()};
+$('workDate').onchange=()=>{loadDay();render()};
+$('weeklyTarget').oninput=render;
+$('prevWeek').onclick=()=>{viewedWeek.setDate(viewedWeek.getDate()-7);render()};
+$('nextWeek').onclick=()=>{viewedWeek.setDate(viewedWeek.getDate()+7);render()};
+$('entries').onclick=e=>{let k=e.target.dataset.edit;if(k){$('workDate').value=k;loadDay();render();window.scrollTo({top:0,behavior:'smooth'})}};
+</script><script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
